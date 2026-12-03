@@ -7,6 +7,11 @@ edition = "2024"
 name = "day_1"
 path = "2026/day_1.rs"
 
+[[bin]]
+name = "day_2"
+path = "2026/day_2.rs"
+
+
 [dependencies]
 
 
