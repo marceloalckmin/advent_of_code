@@ -1,11 +1,16 @@
-use std::fs;
+use std::{collections::HashMap, fs};
 
 fn main(){
-    let mut pos: u32 = 0;
-    let mut totaldistance: u32 = 0;
-    let programline= fs::read_to_string("2026/day_2.txt");
+    let programline= fs::read_to_string("2026/day_2.txt").unwrap();
     
-    for command in programline.unwrap().chars(){
+    part1(&programline);
+    part2(&programline);
+}
+
+fn part1(programline: &String){
+        let mut pos: u32 = 0;
+        let mut totaldistance: u32 = 0;
+        for command in programline.chars(){
         let target = match command{
             'r' => 0,
             'o' => 1,
@@ -22,9 +27,35 @@ fn main(){
         pos = (pos + dist)%6;
     }
 
-    println!("answer: {totaldistance}")
+    println!("answer: {totaldistance}");
 }
 
-fn part2(){
-    
+fn part2(programline: &String){
+    let mut totaldistance: u32 = 0;
+    let mut skipped = 0;
+    let mut commands: HashMap<char, u32> = HashMap::new();
+    let colors: [char; 6] = ['r', 'v', 'b', 'g', 'y', 'o'];
+
+    for command in programline.chars(){
+        *commands.entry(command).or_insert(0) += 1;
+    }
+
+    for i in 0..6{
+        let color_count = commands.get(&colors[i]).copied().unwrap_or(0);
+        if color_count == 0{
+            skipped += 1;
+            continue;
+        }
+        
+        if i == 0{
+            totaldistance += 6 * color_count;
+        }
+        else{
+            totaldistance += (5 - skipped) + 6 * (color_count - 1);
+        }
+
+        skipped = 0;
+    }
+
+    println!("part 2 answer: {totaldistance}")
 }
