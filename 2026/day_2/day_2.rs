@@ -1,7 +1,7 @@
 use std::{collections::HashMap, fs};
 
 fn main(){
-    let programline= fs::read_to_string("2026/day_2.txt").unwrap();
+    let programline= fs::read_to_string("2026/day_2/day_2.txt").unwrap();
     
     part1(&programline);
     part2(&programline);

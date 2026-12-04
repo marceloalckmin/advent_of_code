@@ -5,12 +5,15 @@ edition = "2024"
 
 [[bin]]
 name = "day_1"
-path = "2026/day_1.rs"
+path = "2026/day_1/day_1.rs"
 
 [[bin]]
 name = "day_2"
-path = "2026/day_2.rs"
+path = "2026/day_2/day_2.rs"
 
+[[bin]]
+name = "day_3"
+path = "2026/day_3/day_3.rs"
 
 [dependencies]
 

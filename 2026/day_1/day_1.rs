@@ -4,7 +4,7 @@ use std::fs;
 fn main(){
     let mut id = HashMap::<u32, u16>::new();
     
-    let list = fs::read_to_string("2026/day_1.txt").unwrap();
+    let list = fs::read_to_string("2026/day_1/day_1.txt").unwrap();
 
     for line in list.lines(){
         let number: u32 = line.parse().unwrap();
